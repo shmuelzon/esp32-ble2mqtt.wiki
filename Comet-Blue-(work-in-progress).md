@@ -9,6 +9,7 @@ I still have the following issues:
 * The data of the device will be polled every minute
 * I now have both a mqtt-climate entity and mqtt-sensors. I'll have to complete the mqtt-climate entity.
 * The mqtt-climate-entity does not support a value-template yet. I'll try to implement this via a intermediary topic.
+* I'm pretty sure that the Comet Blue devices support only 1 connection at a time. Thus it's probably a good idea to drop the connection after triggering an update.
 
 ## esp32-ble2mqtt/data/config.json:
 ```
