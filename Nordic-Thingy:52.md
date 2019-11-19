@@ -14,10 +14,10 @@ BLE services from Thingy:52 are extensively described in the [firmware architect
   "ble": {
     "services": {
       "whitelist": [
+        "ef680100-9b35-4933-9b10-52ffa9740042",
         "ef680200-9b35-4933-9b10-52ffa9740042",
         "ef680300-9b35-4933-9b10-52ffa9740042",
-        "ef680500-9b35-4933-9b10-52ffa9740042",
-        "0000ffe0-0000-1000-8000-00805f9b34fb"
+        "ef680500-9b35-4933-9b10-52ffa9740042"
       ],
       "definitions": {
         "ef680100-9b35-4933-9b10-52ffa9740042": {
