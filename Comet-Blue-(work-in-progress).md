@@ -1,5 +1,8 @@
 This is my (partially complete) configuration for integrating my Comet Blue thermostat-radiator-valves with Home Assistant.
+## Updates
+2019-11-23: Changed automation to trigger TRV-pairing on trv-connecting and/or HASS-boot
 
+## ToDo's
 I still have the following issues:
 * Sending the pincode will probably only work if it is "000000" (sending: ```0,0,0,0```). 
 * The "current temperature" value can be 255 which seems to be an indication of "undefined". It now displays 127,5 degrees.
@@ -10,6 +13,8 @@ I still have the following issues:
 * I now have both a mqtt-climate entity and mqtt-sensors. I'll have to complete the mqtt-climate entity.
 * The mqtt-climate-entity does not support a value-template yet. I'll try to implement this via a intermediary topic.
 * I'm pretty sure that the Comet Blue devices support only 1 connection at a time. Thus it's probably a good idea to drop the connection after triggering an update.
+
+
 
 ## esp32-ble2mqtt/data/config.json:
 ```
@@ -124,15 +129,39 @@ I still have the following issues:
 
 ## Home Assistant automations.yaml:
 ```
- - alias: Update TRV
+  - alias: Trigger TRV pairing on HASS start
+    initial_state: true
     trigger:
-    - platform: time_pattern
-      minutes: "/1"
+    - platform: homeassistant
+      event: start
+    action:
+    - service: mqtt.publish
+      data:
+        topic: ble/xx:xx:xx:xx:xx:xx/Connected
+        payload: false
+
+
+  - alias: Pair TRV
+    initial_state: true
+    trigger:
+      platform: mqtt
+      topic: ble/xx:xx:xx:xx:xx:xx/Connected
+      payload: 'true'
     action:
     - service: mqtt.publish
       data:
         topic: ble/xx:xx:xx:xx:xx:xx/ThermostatService/Pin/Set
         payload: "0,0,0,0"
+
+  - alias: Update TRV
+    trigger:
+    - platform: time_pattern
+      minutes: "/1"
+    condition:
+    - condition: state
+      entity_id: sensor.trv_connected
+      state: "true"
+    action:
     - service: mqtt.publish
       data:
         topic: ble/xx:xx:xx:xx:xx:xx/ThermostatService/Temperature/Get
@@ -149,15 +178,12 @@ I still have the following issues:
       data:
         topic: ble/xx:xx:xx:xx:xx:xx/ThermostatService/Time/Get
         payload: ""
-    - service: mqtt.publish
-      data:
-        topic: ble/xx:xx:xx:xx:xx:xx/Connected
-        payload: false
+
 ```
 
 ## Home Assistant sensors.yaml:
 ```
-- name: Trv verbonden
+- name: Trv connected
     scan_interval: 60
     platform: mqtt
     state_topic: ble/xx:xx:xx:xx:xx:xx/Connected
