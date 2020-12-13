@@ -8,10 +8,16 @@ SwitchBot have documented their BLE API.
 https://github.com/OpenWonderLabs/python-host/wiki/Bot-BLE-open-API
 
 ## Perform Actions
-To perform a basic button press: 
-
-Publish 87,1,0 to \<PREFIX\>/\<MAC_ADDRESS\>/SwitchBotBot/Request/Set
-
+To perform a basic button press, Publish to MQTT \:
+ 
+**Topic**
+```
+ <PREFIX>/<MAC_ADDRESS>/SwitchBotBot/Request/Set
+```
+**Data**
+```
+87,1,0
+```
 ## esp32-ble2mqtt/data/config.json
 ```
 {
