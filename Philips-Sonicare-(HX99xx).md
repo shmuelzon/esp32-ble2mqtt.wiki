@@ -1,7 +1,7 @@
 ## Introduction
 Sonicare DiamondClean Smart toothbrush delivers unbeatable performance and great looks, giving you a month’s worth of manual brushing in just two minutes. Get 100% coverage with 100% confidence.
 
-These toothbrushes measure time of brush, pressure and speed used based on built in gyroscope.
+These toothbrushes measure time of brush, pressure and speed used based on built in gyroscope. As well as providing information on brush head utilisation.
 
 ## Reference
 Used https://blog.johannes-mittendorfer.com/artikel/2020/10/my-toothbrush-streams-gyroscope-data
