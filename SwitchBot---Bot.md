@@ -7,6 +7,10 @@ https://www.switch-bot.com/products/switchbot-bot
 SwitchBot have documented their BLE API.
 https://github.com/OpenWonderLabs/python-host/wiki/Bot-BLE-open-API
 
+## Perform Actions
+To perform a basic button press:
+Publish 87,1,0 to <PREFIX>/<MAC_ADDRESS>/Switchbot/Push/Set
+
 ## esp32-ble2mqtt/data/config.json
 ```
 {
@@ -35,7 +39,7 @@ https://github.com/OpenWonderLabs/python-host/wiki/Bot-BLE-open-API
         "characteristics": {
             "definitions": {
                 "CBA20002-224D-11E6-9FB8-0002A5D5C51B" : {
-                    "name":"Push"
+                    "name":"Request"
                 },
                 "CBA20003-224D-11E6-9FB8-0002A5D5C51B" : {
                     "name": "Response"
