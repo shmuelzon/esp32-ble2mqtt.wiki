@@ -9,7 +9,7 @@ https://github.com/OpenWonderLabs/python-host/wiki/Bot-BLE-open-API
 
 ## Perform Actions
 To perform a basic button press:
-Publish 87,1,0 to <PREFIX>/<MAC_ADDRESS>/Switchbot/Push/Set
+Publish 87,1,0 to <PREFIX>/<MAC_ADDRESS>/Switchbot/Request/Set
 
 ## esp32-ble2mqtt/data/config.json
 ```
