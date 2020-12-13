@@ -3,4 +3,4 @@
 ### Device Configuration
 * [Comet Blue](Comet-Blue-(work-in-progress))
 * [Nordic Thingy:52](Nordic-Thingy%3A52)
-* [Philips-Sonicare-(HX99xx)](Philips-Sonicare-(HX99xx))
+* [Philips Sonicare (HX99xx)](Philips-Sonicare-(HX99xx))
