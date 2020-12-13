@@ -1,0 +1,47 @@
+## Introduction
+
+SwitchBot Bot's are small devices that help to add a little "Smart" to non-Smart devices.
+https://www.switch-bot.com/products/switchbot-bot
+
+## Reference
+SwitchBot have documented their BLE API.
+https://github.com/OpenWonderLabs/python-host/wiki/Bot-BLE-open-API
+
+## esp32-ble2mqtt/data/config.json
+```
+{
+    "wifi": {
+    },
+    "mqtt": {
+        "server": {
+        },
+        "publish": {
+            "retain": true
+        },
+        "topics" :{
+            "prefix": "<PREFIX>",
+            "get_suffix": "/Get",
+            "set_suffix": "/Set"
+        }
+    },
+    "ble": {
+        "services": {
+            "definitions": {
+                "CBA20D00-224D-11E6-9FB8-0002A5D5C51B" : {
+                    "name": "Switchbot"
+                }
+            }
+        },
+        "characteristics": {
+            "definitions": {
+                "CBA20002-224D-11E6-9FB8-0002A5D5C51B" : {
+                    "name":"Push"
+                },
+                "CBA20003-224D-11E6-9FB8-0002A5D5C51B" : {
+                    "name": "Response"
+                }
+            }
+        }
+    }
+}
+``` 
