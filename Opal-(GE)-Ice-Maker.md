@@ -57,34 +57,34 @@
   - name: Opal Ice Maker Connected
     scan_interval: 60
     platform: mqtt
-    state_topic: opal-ice-maker/d8:28:c9:17:61:ba/Connected
+    state_topic: opal-ice-maker/{ ... }/Connected
 
   - name: Opal Ice Maker Status
     scan_interval: 60
     platform: mqtt
-    state_topic: opal-ice-maker/d8:28:c9:17:61:ba/device-service/make-state
+    state_topic: opal-ice-maker/{ ... }/device-service/make-state
     value_template: >
       {% if value == '1' %}
-      making ice
+      Making Ice
       {% elif value == '2' %}
-      add water
+      Add Water
       {% elif value == '3' %}
-      idle full
+      Idle
       {% else %}
-      idle
+      Off
       {% endif %}
 
   - name: Opal Ice Maker Bin
     scan_interval: 60
     platform: mqtt
-    state_topic: opal-ice-maker/d8:28:c9:17:61:ba/device-service/ice-bin-state
-    value_template: "{{ 'open' if value == '1' else 'closed'}}"
+    state_topic: opal-ice-maker/{ ... }/device-service/ice-bin-state
+    value_template: "{{ 'Open' if value == '1' else 'Closed'}}"
 
   - name: Opal Ice Maker Night Light
     scan_interval: 60
     platform: mqtt
-    state_topic: opal-ice-maker/d8:28:c9:17:61:ba/device-service/night-light
-    value_template: "{{ 'on' if value == '0' else 'off'}}"
+    state_topic: opal-ice-maker/{ ... }/device-service/night-light
+    value_template: "{{ 'On' if value == '0' else 'Off'}}"
 ```
 
 There are a number of other characteristics listed but, I have not figured out what they do you yet.
