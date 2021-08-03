@@ -6,4 +6,4 @@
 * [Philips Sonicare (HX99xx)](Philips-Sonicare-(HX99xx))
 * [SwitchBot Bot](SwitchBot---Bot)
 * [Opal (GE) Ice Maker](Opal-(GE)-Ice-Maker)
-* [Chilisleep OOLER Bed Pad](Chilisleep OOLER)
+* [Chilisleep OOLER](Chilisleep OOLER) (bed temperature control system)
