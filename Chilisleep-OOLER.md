@@ -78,4 +78,43 @@ Cleaned config.json
     }
   }
 }
-```  
+```
+
+## Sample HA Configuration
+
+Replace YOUR_ADDRESS with the device's Bluetooth address.  And replace the two instances of 'foo'.
+
+```
+climate:
+  - platform: mqtt
+    name: "Foo's Bed"
+    modes:
+      - "off"
+      - "auto"
+    fan_modes:
+      - "high"
+      - "medium"
+      - "low"
+    mode_command_topic: "ooler/YOUR_ADDRESS/Ooler/Power/Set"
+    mode_command_template: '{% if value == "off" %}0{% else %}1{% endif %}'
+    mode_state_topic: "ooler/YOUR_ADDRESS/Ooler/Power"
+    mode_state_template: "{% if value_json == 1 %}auto{% else %}off{% endif %}"
+    
+    temperature_command_topic: "ooler/YOUR_ADDRESS/Ooler/SetTemp/Set"
+    temperature_state_topic: "ooler/YOUR_ADDRESS/Ooler/SetTemp"
+    temperature_unit: F
+    
+    current_temperature_topic: "ooler/YOUR_ADDRESS/Ooler/CurrentTemp"
+    
+    fan_mode_command_topic: "ooler/YOUR_ADDRESS/Ooler/FanSpeed/Set"
+    fan_mode_command_template: '{% if value == "high" %}2{% elif value == "medium" %}1{% else %}0{% endif %}'
+    fan_mode_state_topic: "ooler/YOUR_ADDRESS/Ooler/FanSpeed"
+    fan_mode_state_template: "{% if value_json == 2 %}high{% elif value_json == 1 %}medium{% else %}low{% endif %}"
+    
+    max_temp: 116
+    min_temp: 54
+
+    precision: 1.0
+    
+    unique_id: ble2mqtt_foo_bed
+```
