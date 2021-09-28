@@ -1,7 +1,7 @@
 
 # Intro
 
-Thanks to https://github.com/keefo/NeewerLite and afcourse esp32-ble2mqtt managed to control Neewer 660 Lights - [https://neewer.com/](https://neewer.com/) within Node-red(HA).
+Thanks to https://github.com/keefo/NeewerLite and esp32-ble2mqtt managed to control Neewer 660 Lights - [https://neewer.com/](https://neewer.com/) within Node-red(Google Assistant).
 
 # Config.json
 ````json
