@@ -7,3 +7,4 @@
 * [Opal (GE) Ice Maker](Opal-(GE)-Ice-Maker)
 * [Philips Sonicare (HX99xx)](Philips-Sonicare-(HX99xx))
 * [SwitchBot Bot](SwitchBot---Bot)
+* [Neewer 660](Neewer-660)
