@@ -6,6 +6,16 @@ Chilipad OOLER is a bed heater and cooler that works by sending water through pi
 Used https://community.home-assistant.io/t/bluetooth-device-help/199902/10
 I have not yet worked out if the "low water level" indicator status is available over Bluetooth.
 
+## Getting the Bluetooth MAC
+
+You will need to get the Bluetooth MAC address to use in your config and MQTTT topics. One way to do this on iOS is:
+
+1. Install [BT Inspector](https://apps.apple.com/us/app/bluetooth-inspector/id1509085044) from the iOS app store.
+2. Run a global scan, find your "OOLER-XXXX" device.
+3. Click on the device, then click the "interrogate" button in the top corner.
+4. Scroll down to Device Information, field `A2B8F078...`. Under it you will see a 12 character hex string.
+5. Reverse the string in pairs. So, if your string is `deadbeeffeed`, your mac will be `deadbeeffeed` -> `de:ad:be:ef:fe:ed` -> `ed:fe:ef:be:ad:de`. The true ooler MAC should have the first three octets set to `84:71:27`.
+
 ## esp32-ble2mqtt/data/config.json
 Cleaned config.json
 ```
